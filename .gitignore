@@ -1,0 +1,6 @@
+# Local-only files: kept in the working folder, not published
+resources/certificate/
+resources/others/
+resources/photo-old.jpg
+resources/photos/2024_ICPC_Taichung.jpg
+resources/photos/2025_ICPC_APAC.jpg
