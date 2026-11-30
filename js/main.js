@@ -32,24 +32,20 @@
     window.scrollTo({ top: 0 });
   });
 
-  /* ---------- Active nav link while scrolling ---------- */
-  var links = Array.prototype.slice.call(menu.querySelectorAll('a[href^="#"]'));
-  var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var id = '#' + entry.target.id;
-        links.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('href') === id);
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { observer.observe(s); });
+  /* ---------- Links to the current page: scroll to top, no reload ---------- */
+  function samePage(a) {
+    var here = location.pathname.replace(/index\.html$/, '');
+    var there = a.pathname.replace(/index\.html$/, '');
+    return a.origin === location.origin && here === there;
   }
+  nav.querySelectorAll('a[href]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !samePage(a)) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0 });
+      closeMenu();
+    });
+  });
 
   /* ---------- Toggle boxes (Short Bio, ...) ---------- */
   document.querySelectorAll('[data-toggle-target]').forEach(function (btn) {
