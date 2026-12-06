@@ -329,6 +329,33 @@ section { padding: 0; }
   white-space: pre-line;
 }
 .codebox[hidden] { display: none; }
+/* Submission history (toggled under a publication) */
+.pub-history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: .5rem 0 0;
+  padding: .5rem .8rem;
+  background: #f3f6f9;
+  border-left: 3px solid var(--accent);
+  border-radius: .35rem;
+  font-size: .85rem;
+  color: var(--text-dark);
+}
+.pub-history[hidden] { display: none; }
+.hist-step {
+  padding: .1rem .5rem;
+  background: #fff;
+  border: 1px solid #d3d9df;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hist-step.is-final { border-color: var(--accent); color: var(--accent); }
+.hist-arrow { color: var(--muted-2); }
 
 /* ---------- Experience ---------- */
 .entry { margin-bottom: .75rem; color: var(--text-dark); }
